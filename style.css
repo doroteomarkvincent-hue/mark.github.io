@@ -1,0 +1,730 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+body {
+    background: #0f172a; /* Dark techy blue */
+    color: #f8fafc;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Header & Nav */
+/* Layout & Background (from image_2.png) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%; 
+    background-color: #0d121d; /* The dark navy tone */
+}
+
+
+.logo-container {
+    flex: 1;
+}
+
+/* Retains the title from image_1.png but uses the positioning of image_2.png */
+.page-title-gradient {
+    font-size: 2.2rem;
+    margin: 0;
+    /* 1. Define the gradient */
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    
+    /* 2. Clip the background to the text */
+    -webkit-background-clip: text; /* For Chrome, Safari, Edge */
+    background-clip: text;         /* Standard property */
+    
+    /* 3. Make the actual text color transparent so the background shows through */
+    -webkit-text-fill-color: transparent;
+    color: transparent;            /* Fallback */
+    
+    /* 4. Ensure the element is inline-block or block to wrap the text correctly */
+    display: inline-block; 
+}
+
+
+header nav {
+    display: flex;
+    gap: 30px;
+}
+
+/* Gray Links from image_2.png */
+header nav a {
+    color: #cbd5e1; /* Light gray */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+header nav a:hover,
+header nav a.active {
+    color: #f8fafc; /* Bright white/lightest gray */
+}
+/* Hero Section */
+/* The Hero section acts as the full-screen wrapper */
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    display: flex;
+    justify-content: center;
+    /* align-items: center;  <-- REMOVE or COMMENT THIS OUT to stop centering */
+    padding: 0 20px;
+}
+
+
+/* Container adjustment to fill space */
+.hero-container {
+    display: flex;
+    align-items: flex-start; 
+    justify-content: space-between;
+    width: 95%;          /* Increased width to use more of the screen */
+    max-width: 1400px;   /* Allows the "rectangle" to grow wider */
+    margin: 180px auto 0 auto; /* Adjusted top margin to keep it lower */
+    gap: 40px;
+}
+
+/* The base style for the rectangle */
+.hero-text-square {
+    /* 1. Adjusted Shape: Smaller Square */
+    width: 400px;           /* Reduced from 500px to make it slightly smaller */
+    aspect-ratio: 1 / 1;    /* Keeps the square proportions perfect */
+    
+    /* 2. Centering Content */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    
+    /* 3. Design & Glassmorphism */
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 25px;    /* Slightly smaller radius to match the smaller box */
+    padding: 30px;          /* Reduced padding to save internal space */
+    /* 4. Smooth Interaction */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-text-square:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: #38bdf8;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Scaling down text to fit the smaller square */
+.hero-title {
+    font-size: 2.2rem;      /* Reduced from 2.8rem */
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero-text-rectangle {
+    /* 1. The Shape: Rectangular format */
+    width: 100%;
+    max-width: 550px;       /* Increased width for the rectangle look */
+    min-height: 320px;      /* Set a minimum height instead of aspect-ratio */
+    
+    /* 2. Positioning content */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; /* Aligns content to the left for a professional UI/UX look */
+    text-align: left;        /* Left-aligned text often looks better in rectangles */
+    
+    /* 3. Design & Glassmorphism */
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px;
+    
+    /* 4. Interactive Hover Effect */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-text-rectangle:hover {
+    transform: translateY(-8px);
+    border-color: #38bdf8;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    background: rgba(30, 41, 59, 0.75); /* Slightly darker on hover */
+}
+
+/* Introduction Title */
+.hero-title {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* The Rectangular Introduction Section */
+.hero-intro-card {
+    position: relative;
+    flex: 0 1 580px;
+    background: rgba(15, 23, 42, 0.6); /* Slightly darker for better contrast */
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    padding: 50px;
+    overflow: hidden; /* Keeps the accent line contained */
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* The subtle accent line at the top */
+.accent-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    opacity: 0.7;
+}
+
+/* Upscaled Card Design */
+.hero-intro-card {
+    position: relative;
+    flex: 0 1 700px;           /* Increased from 580px to be much wider */
+    background: rgba(15, 23, 42, 0.65); 
+    backdrop-filter: blur(20px);
+    border-radius: 30px;       /* Slightly rounder for the larger size */
+    padding: 65px;             /* Increased padding for a more spacious feel */
+    overflow: hidden; 
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Hover Interaction: More pronounced lift */
+.hero-intro-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 35px 70px rgba(0, 0, 0, 0.5), 
+                0 0 25px rgba(56, 189, 248, 0.15);
+}
+
+/* Massive Title for bigger impact */
+.hero-title-gradient {
+    font-size: 4rem;           /* Increased from 3rem */
+    font-weight: 900;
+    margin-bottom: 25px;
+    line-height: 1.1;          /* Tighter line height for large headers */
+    background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    display: inline-block;
+}
+
+/* More readable, larger description */
+.hero-description {
+    font-size: 1.3rem;         /* Increased from 1.15rem */
+    line-height: 1.8;
+    color: #cbd5e1;            /* Slightly brighter gray for easier reading */
+    margin-bottom: 40px;
+}
+
+/* Larger, bold button to match the scale */
+.primary-btn {
+    display: inline-block;
+    padding: 18px 45px;        /* Bigger button area */
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: 800;
+    transition: 0.3s all ease;
+}
+
+/* Container: Premium Upper-Right Placement */
+.hero-container-left {
+    display: flex;
+    align-items: center;      
+    justify-content: flex-end; 
+    width: 85%;               /* Narrowed width to bring everything inward */
+    max-width: 1500px;
+    
+    /* Position: 40px from top (even higher), 12% from right edge */
+    margin: 40px 12% 50px auto; 
+    
+    /* WIDE GAP: Creates a very modern, airy separation */
+    gap: 120px;                
+}
+
+/* Introduction Card */
+.hero-intro-card {
+    flex: 0 1 500px;           /* Slightly tighter card for better balance */
+    background: rgba(15, 23, 42, 0.4); /* More transparent for a lighter feel */
+    backdrop-filter: blur(10px);
+    border-radius: 24px;       /* More rounded corners for the "soft" design */
+    padding: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Picture */
+.hero-image {
+    max-width: 420px;          
+    height: auto;
+    border-radius: 24px;       /* Matches the card's roundness */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    
+    /* Smooth interactive float */
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    animation: float 6s ease-in-out infinite;
+}
+
+/* Hover: Slight zoom with no rotation for a "cleaner" look */
+.hero-image:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1);
+}
+
+
+/* Larger Primary Button */
+.primary-btn {
+    padding: 15px 35px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+}
+
+/* 2. Hover Interaction */
+.hero-image:hover {
+    transform: scale(1.08) rotate(2deg); /* Zooms in and tilts slightly */
+    border-color: rgba(56, 189, 248, 0.6); /* Highlights the edge with blue */
+    box-shadow: 0 20px 40px rgba(56, 189, 248, 0.2), 
+                0 0 20px rgba(56, 189, 248, 0.1);
+    filter: brightness(1.1); /* Makes the image slightly more vibrant */
+}
+
+/* 3. Floating Animation Logic */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.hero-intro-card:hover {
+    transform: translateX(-5px); /* Moves slightly toward the image */
+    background: rgba(15, 23, 42, 0.7);
+    border-color: rgba(56, 189, 248, 0.4);
+}
+
+
+p {
+    font-size: 1.2rem;
+    line-height: 1.8;    /* More space between lines to fill the rectangle nicely */
+    color: #cbd5e1;
+}
+
+/* Image Section - A little bit bigger */
+.hero-image {
+    flex: 1;             /* Keeps the image side narrower than the text */
+    display: flex;
+    justify-content: flex-end; /* Aligns the photo to the right side of its container */
+}
+
+.image-placeholder {
+    width: 380px;        /* Increased from 280px to make it "a little bit big" */
+    height: 480px;       /* Proportional height increase */
+    border-radius: 20px;
+    background: #1e293b;
+    border: 2px solid #38bdf8;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.image-placeholder:hover {
+    transform: translateY(-10px); /* Interactive lift effect */
+    box-shadow: 0 15px 40px rgba(56, 189, 248, 0.3);
+}
+/* If you use an actual <img> tag inside the placeholder */
+.image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;         /* This makes sure the photo isn't stretched/squashed */
+}
+
+
+/* Container remains centered */
+.about-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #0f172a;
+    padding: 20px;
+}
+
+/* Slightly bigger card design */
+.about-card {
+    background: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px; /* Slightly rounder for the larger size */
+    padding: 50px;       /* Increased padding from 35px */
+    width: 100%;
+    max-width: 650px;    /* Increased from 500px to be "slightly bigger" */
+    text-align: center;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.about-card:hover {
+    transform: translateY(-12px);
+    border-color: #38bdf8;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Header Text - Scaled Up */
+.profile-header h2 {
+    font-size: 2.2rem;   /* Increased from 1.8rem */
+    color: #f8fafc;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: #38bdf8;
+    font-weight: 500;
+    font-size: 1.1rem;    /* Increased from 0.9rem */
+    margin-bottom: 30px;
+}
+
+/* Quick Info Pills - More prominent */
+.quick-info {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.info-pill {
+    background: rgba(56, 189, 248, 0.1); /* Added a slight blue tint */
+    padding: 10px 20px;   /* Larger clickable/viewable area */
+    border-radius: 12px;  /* Changed from pill to rounded square for UI/UX feel */
+    font-size: 1rem;      /* Increased size */
+    color: #f8fafc;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* About Body - Better Readability */
+.about-body h3 {
+    font-size: 1.3rem;
+    color: #f8fafc;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.about-body p {
+    font-size: 1.1rem;    /* Increased from 0.95rem */
+    line-height: 1.8;     /* More breathing room between lines */
+    color: #cbd5e1;
+}
+
+/* Larger Interactive Button */
+.contact-btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 14px 35px;   /* Bigger button */
+    background: #38bdf8;
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.3s ease;
+}
+
+.contact-btn:hover {
+    background: #ffffff;
+    color: #38bdf8;
+    transform: scale(1.05);
+}
+.diary-container {
+    max-width: 800px; 
+    margin: 40px auto; /* Lowered top margin to sit higher */
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+/* Slimmer Timeline */
+.timeline {
+    border-left: 2px solid rgba(56, 189, 248, 0.3);
+    margin-left: 10px;
+    padding-left: 25px;
+}
+
+.diary-card {
+    padding: 18px 22px; /* Very compact padding */
+    margin-bottom: 18px; /* Tighter gap between cards */
+    background: rgba(30, 41, 59, 0.5);
+    border-radius: 12px;
+}
+
+/* Adjusting the Dot for the tighter layout */
+.diary-card::before {
+    left: -34px; 
+    top: 22px;
+    width: 14px;
+    height: 14px;
+}
+
+.card-date {
+    font-size: 0.7rem;
+    margin-bottom: 4px;
+}
+
+.diary-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.diary-card p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.gallery-container {
+    padding: 50px 10%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* The Grid System */
+.interactive-grid {
+    display: grid;
+    /* Creates 4 equal columns */
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 250px; /* Base height for rows */
+    gap: 20px;
+}
+
+/* Base Card Style */
+.photo-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #1e293b;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    cursor: pointer;
+}
+
+/* Grid Variations */
+.photo-card.featured {
+    grid-column: span 2;
+    grid-row: span 2; /* Large square */
+}
+
+.photo-card.tall {
+    grid-row: span 2; /* Tall rectangle */
+}
+
+/* Image Handling */
+.photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+/* --- INTERACTION EFFECTS --- */
+
+.photo-card:hover {
+    transform: scale(1.02) translateY(-10px);
+    box-shadow: 0 20px 40px rgba(56, 189, 248, 0.3);
+    border-color: rgba(56, 189, 248, 0.5);
+    z-index: 10;
+}
+
+.photo-card:hover img {
+    transform: scale(1.1);
+    filter: brightness(0.7) saturate(1.2);
+}
+
+/* Overlay Text */
+.card-info {
+    position: absolute;
+    bottom: -50px; /* Hidden below */
+    left: 20px;
+    transition: all 0.4s ease;
+    opacity: 0;
+}
+
+.photo-card:hover .card-info {
+    bottom: 20px; /* Slides up into view */
+    opacity: 1;
+}
+
+.card-info h3 {
+    color: white;
+    font-size: 1.2rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+/* Center the content on the page */
+.contact-container {
+    /* Reduced top padding from 100px to 20px */
+    padding: 20px 5% 50px; 
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-title {
+    /* Reduced margin-bottom to pull the grid closer to the title */
+    font-size: 3.5rem;
+    color: white;
+    margin-bottom: 30px; 
+    font-weight: 800;
+}
+
+/* Grid Layout for Cards */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    justify-content: center;
+    /* Ensuring no extra margin is pushing it down */
+    margin-top: 0; 
+}
+/* Glassmorphism Card Design */
+.contact-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    padding: 40px 20px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+}
+
+.contact-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.contact-card h3 {
+    color: #38bdf8; /* Same blue as your logo/gradient */
+    margin-bottom: 10px;
+    font-size: 1.4rem;
+}
+
+.contact-card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+/* --- INTERACTIVE HOVER EFFECTS --- */
+
+.contact-card:hover {
+    transform: translateY(-15px) scale(1.05);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+                0 0 20px rgba(56, 189, 248, 0.2);
+}
+
+/* Subtle pulse animation for the icons */
+.contact-card:hover .icon {
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+/* Ensure images never overflow the screen */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Use box-sizing to keep padding from adding to the width */
+* {
+    box-sizing: border-box;
+}
+
+@media (max-width: 992px) {
+    .hero-container-left {
+        flex-direction: column; /* Stacks vertically */
+        margin: 20px auto;      /* Centers the group */
+        width: 95%;
+        gap: 30px;              /* Shorter gap for mobile */
+        text-align: center;
+    }
+
+    .hero-intro-card {
+        flex: 1 1 100%;
+        width: 100%;
+        padding: 25px;         /* Smaller padding for small screens */
+    }
+
+    .hero-image {
+        max-width: 300px;      /* Slightly smaller image for mobile */
+    }
+}
+/* Tablet View (e.g., iPad) */
+@media (max-width: 768px) {
+    .interactive-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns */
+        grid-auto-rows: 200px;
+    }
+
+    /* Reset featured/tall images so they don't break the small grid */
+    .photo-card.featured, .photo-card.tall {
+        grid-column: span 2; 
+        grid-row: span 1; 
+    }
+}
+
+/* Phone View (Portrait) */
+@media (max-width: 480px) {
+    .interactive-grid {
+        grid-template-columns: 1fr; /* 1 column only */
+    }
+    
+    .photo-card.featured {
+        grid-column: span 1;
+    }
+}
+@media (max-width: 600px) {
+    .contact-title {
+        font-size: 2.2rem; /* Shrinks large titles */
+    }
+
+    /* Stack navigation links vertically if they overlap */
+    nav ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* Reduce interactive float height for better touch-scrolling */
+    .contact-card:hover {
+        transform: translateY(-5px);
+    }
+}
